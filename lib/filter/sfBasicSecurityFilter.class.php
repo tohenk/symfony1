@@ -9,6 +9,8 @@
  * file that was distributed with this source code.
  */
 
+use Symfony\Component\Yaml\Yaml;
+
 /**
  * sfBasicSecurityFilter checks security by calling the getCredential() method
  * of the action. Once the credential has been acquired, sfBasicSecurityFilter
@@ -55,7 +57,7 @@ class sfBasicSecurityFilter extends sfFilter
                 $this->context->getEventDispatcher()->notify(new sfEvent($this, 'application.log', [
                     sprintf(
                         'Action "%s/%s" requires credentials "%s", forwarding to "%s/%s"', $this->context->getModuleName(), $this->context->getActionName(),
-                        sfConfig::getYamlClass()::dump($credential, 0),
+                        Yaml::dump($credential, 0),
                         sfConfig::get('sf_secure_module'),
                         sfConfig::get('sf_secure_action')
                     )]));

@@ -8,6 +8,8 @@
  * file that was distributed with this source code.
  */
 
+use Symfony\Component\Yaml\Yaml;
+
 /**
  * This class defines the interface for interacting with data, as well
  * as default implementations.
@@ -92,9 +94,13 @@ abstract class sfData
      */
     protected function doLoadDataFromFile($file)
     {
-        // import new datas
+        // pre-process PHP using include
+        ob_start();
+        include $file;
+        $content = ob_get_clean();
 
-        $data = sfConfig::getYamlClass()::parseFile($file, sfConfig::get('sf_charset', 'UTF-8'));
+        // import new datas
+        $data = Yaml::parse($content);
 
         $this->loadDataFromArray($data);
     }
