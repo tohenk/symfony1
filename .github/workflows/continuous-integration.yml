@@ -26,6 +26,8 @@ jobs:
           - "8.6"
         memcached-version:
           - "1.6"
+        redis-version:
+          - "latest"
         include:
           - php-version: "8.6"
             experimental: true
@@ -33,6 +35,10 @@ jobs:
     services:
       memcached:
         image: "memcached:${{ matrix.memcached-version }}"
+      redis:
+        image: "redis:${{ matrix.redis-version }}"
+        ports:
+          - 6379:6379
 
     steps:
       - name: Checkout
