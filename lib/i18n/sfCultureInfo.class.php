@@ -645,10 +645,8 @@ class sfCultureInfo
      */
     public function sortArray(&$array)
     {
-        $oldLocale = setlocale(LC_COLLATE, 0);
-        setlocale(LC_COLLATE, $this->getName());
-        asort($array, SORT_LOCALE_STRING);
-        setlocale(LC_COLLATE, $oldLocale);
+        $collator = new Collator($this->getName());
+        $collator->asort($array, Collator::SORT_STRING);
     }
 
     /**
